@@ -1,6 +1,5 @@
 /*
   Depoimentos trazidos de outras plataformas (ex.: Zenklub).
-  As avaliações feitas no próprio site vêm do Supabase (js/avaliacoes.js).
 
   Para adicionar um depoimento, inclua um objeto na lista:
 

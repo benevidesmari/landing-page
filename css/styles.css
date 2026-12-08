@@ -523,12 +523,23 @@ a { color: var(--ameixa); }
 
 .contato__canais { list-style: none; padding: 0; margin: 0; align-self: end; }
 .contato__canais li { padding: 1.25rem 0; border-bottom: 1px solid var(--linha); }
-.contato__canais span { display: block; font-size: var(--t-0); color: var(--pedra); margin-bottom: .25rem; }
 .contato__canais a {
-  font-family: var(--serif); font-size: var(--t-4);
+  display: flex; align-items: center; gap: .85rem;
+  font-family: var(--sans); font-size: var(--t-3); font-weight: 500;
   color: var(--tinta); text-decoration: none; word-break: break-word;
 }
 .contato__canais a:hover { color: var(--ameixa); }
+
+.contato__icone {
+  flex: none;
+  width: 2.5rem; height: 2.5rem;
+  padding: .55rem;
+  border-radius: 50%;
+  background: var(--nevoa);
+  color: var(--ameixa);
+  transition: background-color .2s, color .2s;
+}
+.contato__canais a:hover .contato__icone { background: var(--lilas); color: var(--tinta); }
 
 /* ---------- Rodapé ---------- */
 
@@ -620,6 +631,8 @@ a { color: var(--ameixa); }
   .linha li { grid-template-columns: 1fr; gap: .25rem; }
   .formacao__extra { grid-column: auto; }
 
+  .contato__canais a { font-size: clamp(.9rem, 4.1vw, var(--t-2)); gap: .7rem; }
+  .contato__icone { width: 2.25rem; height: 2.25rem; }
   .rodape__inner { grid-template-columns: 1fr; }
   .rodape__links { justify-content: flex-start; }
 }

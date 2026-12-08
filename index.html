@@ -42,23 +42,34 @@
 
   <main id="conteudo">
 
-    <!-- ============ Abertura ============ -->
-    <section class="abertura" id="inicio">
-      <div class="abertura__texto">
-        <p class="abertura__quem">Psicóloga clínica · CRP 06/166808</p>
+    <!-- ============ Abertura (banner) ============ -->
+    <section class="banner" id="inicio">
+      <!-- Computador: arte completa, com áreas clicáveis sobre os botões desenhados -->
+      <div class="banner__arte">
+        <img src="assets/img/banner.jpg" width="1774" height="887" alt="">
+        <a class="banner__hit banner__hit--agendar" href="https://wa.me/5511943920382?text=Ol%C3%A1%2C%20Francisca!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener">
+          <span class="sr-only">Agendar pelo WhatsApp</span>
+        </a>
+        <a class="banner__hit banner__hit--tcc" href="#tcc">
+          <span class="sr-only">Como a terapia funciona</span>
+        </a>
+      </div>
+
+      <!-- Celular e tablet: recorte da foto + texto em HTML.
+           No computador, o texto fica disponível só para leitores de tela. -->
+      <img class="banner__foto" src="assets/img/banner-mobile.jpg" width="798" height="887"
+           alt="Francisca Benevides sorrindo em seu consultório">
+      <div class="banner__texto">
+        <p class="banner__quem">Francisca Benevides · Psicóloga clínica · CRP 06/166808</p>
         <h1>Cuidar da mente é um ato de coragem.</h1>
-        <p class="abertura__sub">
+        <p class="banner__sub">
           Terapia Cognitivo-Comportamental para adultos que querem entender o que sentem,
           sair dos ciclos de ansiedade e construir uma rotina emocional mais leve.
         </p>
-        <div class="abertura__acoes">
+        <div class="banner__acoes">
           <a class="btn btn--tinta" href="https://wa.me/5511943920382?text=Ol%C3%A1%2C%20Francisca!%20Gostaria%20de%20agendar%20uma%20consulta." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
           <a class="link-sublinhado" href="#tcc">Como a terapia funciona</a>
         </div>
-      </div>
-
-      <div class="abertura__painel" aria-hidden="true">
-        <img class="abertura__logo" src="assets/logo-preto.svg" alt="">
       </div>
     </section>
 
@@ -200,7 +211,11 @@
 
     <!-- ============ Formação ============ -->
     <section class="formacao" id="formacao" aria-labelledby="form-titulo">
-      <h2 id="form-titulo">Formação e certificações</h2>
+      <div class="formacao__lado">
+        <h2 id="form-titulo">Formação e certificações</h2>
+        <img class="formacao__foto" src="assets/img/francisca-formacao.jpg" width="800" height="1000" loading="lazy"
+             alt="Francisca Benevides sorrindo em frente à sua estante de livros de psicologia">
+      </div>
 
       <ol class="linha">
         <li>
@@ -268,6 +283,8 @@
 
     <!-- ============ Contato ============ -->
     <section class="contato" id="contato" aria-labelledby="contato-titulo">
+      <img class="contato__foto" src="assets/img/francisca-contato.jpg" width="1400" height="1050" loading="lazy"
+           alt="Francisca Benevides sorrindo em seu consultório, ao lado da mesa de atendimento">
       <div class="contato__texto">
         <h2 id="contato-titulo">Vamos conversar?</h2>
         <p>

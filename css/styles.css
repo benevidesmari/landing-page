@@ -157,49 +157,40 @@ a { color: var(--ameixa); }
 .menu-btn[aria-expanded="true"] .menu-btn__linhas::before { transform: translateY(7px) rotate(45deg); }
 .menu-btn[aria-expanded="true"] .menu-btn__linhas::after { transform: translateY(-7px) rotate(-45deg); }
 
-/* ---------- Abertura ---------- */
+/* ---------- Abertura (banner) ---------- */
 
-.abertura {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
-  min-height: min(82vh, 46rem);
-}
+.banner { position: relative; background: var(--nevoa); }
 
-.abertura__texto {
-  align-self: center;
-  padding: var(--secao) var(--gutter);
-  padding-left: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
-}
+/* Computador: a arte inteira, na proporção original */
+.banner__arte { position: relative; }
+.banner__arte img { width: 100%; height: auto; }
 
-.abertura__quem {
-  font-size: var(--t-1); color: var(--pedra); margin-bottom: 1.5rem;
-}
-
-.abertura h1 { max-width: 12ch; }
-
-.abertura__sub {
-  font-size: var(--t-3); line-height: 1.5; color: var(--pedra);
-  margin: 1.75rem 0 2.5rem; max-width: 34ch;
-}
-
-.abertura__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 1.75rem; }
-
-.abertura__painel {
-  background: var(--lilas);
-  position: relative;
-  overflow: hidden;
-  border-bottom-left-radius: 14rem;
-}
-
-.abertura__logo {
+/* Áreas clicáveis sobre os botões desenhados (posições em % da imagem 1774x887) */
+.banner__hit {
   position: absolute;
-  width: 86%;
-  max-width: none;
-  right: 4%;
-  top: 50%;
-  transform: translateY(-50%);
-  opacity: .92;
+  border-radius: 999px;
+  transition: background-color .2s, box-shadow .2s;
 }
+.banner__hit--agendar { left: 47.9%; top: 80.5%; width: 18.7%; height: 7.5%; }
+.banner__hit--tcc     { left: 67.9%; top: 82%;   width: 15.5%; height: 5.3%; border-radius: .5rem; }
+
+.banner__hit--agendar:hover { background: rgba(255, 255, 255, .12); box-shadow: 0 8px 24px -8px rgba(35, 26, 58, .6); }
+.banner__hit--tcc:hover { background: rgba(91, 63, 184, .08); }
+.banner__hit:focus-visible { outline: 3px solid var(--ameixa); outline-offset: 4px; }
+
+/* No computador, foto recortada e texto HTML ficam só para leitores de tela */
+.banner__foto { display: none; }
+.banner__texto {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.banner__texto .banner__acoes { display: none; }
+
+.banner__quem { font-size: var(--t-1); font-weight: 500; margin-bottom: 1.25rem; }
+.banner h1 { font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem); }
+.banner__sub { font-size: var(--t-3); line-height: 1.5; margin: 1.5rem 0 2.25rem; max-width: 30ch; }
+.banner__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
+.banner .link-sublinhado { text-decoration-color: var(--ameixa); }
 
 /* ---------- Quem sou ---------- */
 
@@ -430,7 +421,18 @@ a { color: var(--ameixa); }
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 2rem clamp(2.5rem, 6vw, 6rem);
 }
-.formacao > h2 { max-width: 10ch; position: sticky; top: 7rem; align-self: start; }
+.formacao__lado { position: sticky; top: 7rem; align-self: start; }
+.formacao__lado h2 { max-width: 10ch; }
+.formacao__foto {
+  margin-top: 2.5rem;
+  width: 100%;
+  max-width: 24rem;
+  aspect-ratio: 4 / 5;
+  height: auto;
+  object-fit: cover;
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 40px -18px rgba(35, 26, 58, .35);
+}
 
 .linha { list-style: none; padding: 0; margin: 0; }
 
@@ -456,17 +458,31 @@ a { color: var(--ameixa); }
 .contato {
   width: calc(100% - 2 * var(--gutter));
   max-width: calc(var(--max) - 2 * var(--gutter));
-  margin: 0 auto var(--secao);
-  padding: clamp(2.5rem, 6vw, 4.5rem) 0 0;
-  border-top: 1px solid var(--tinta);
+  margin: var(--secao) auto;
+  background: var(--nevoa);
+  border-radius: 2rem;
+  overflow: hidden;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 2rem clamp(2.5rem, 6vw, 6rem);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(2.5rem, 5vw, 4.5rem);
 }
+.contato__foto {
+  grid-row: 1 / span 2;
+  width: 100%;
+  height: 100%;
+  min-height: 26rem;
+  object-fit: cover;
+  object-position: 72% 50%;
+}
+.contato__texto { padding: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3.5rem) 0 0; }
 .contato h2 { font-size: var(--t-6); margin-bottom: 1.25rem; }
 .contato__texto p { color: var(--pedra); }
 
-.contato__canais { list-style: none; padding: 0; margin: 0; align-self: end; }
+.contato__canais {
+  list-style: none; margin: 0; align-self: end;
+  padding: 1rem clamp(1.5rem, 4vw, 3.5rem) clamp(2rem, 4vw, 3rem) 0;
+}
 .contato__canais li { padding: 1.25rem 0; border-bottom: 1px solid var(--linha); }
 .contato__canais a {
   display: flex; align-items: center; gap: .85rem;
@@ -521,6 +537,18 @@ a { color: var(--ameixa); }
    ========================================================== */
 
 @media (max-width: 960px) {
+  .banner__arte { display: none; }
+  .banner__foto {
+    display: block; width: 100%;
+    height: clamp(22rem, 80vw, 34rem);
+    object-fit: cover; object-position: 55% 30%;
+  }
+  .banner__texto {
+    position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal;
+    padding: 2.5rem var(--gutter) 3rem;
+  }
+  .banner__texto .banner__acoes { display: flex; }
+
   .menu-btn { display: block; }
 
   .menu {
@@ -542,16 +570,17 @@ a { color: var(--ameixa); }
 }
 
 @media (max-width: 760px) {
-  .abertura { grid-template-columns: 1fr; min-height: 0; }
-  .abertura__texto { padding: 3.5rem var(--gutter) 3rem; }
-  .abertura__painel { height: 16rem; order: -1; border-bottom-left-radius: 8rem; }
-  .abertura__logo { width: auto; height: 82%; right: 50%; transform: translate(50%, -50%); }
-  .formacao > h2 { position: static; }
+  .formacao__lado { position: static; }
+  .formacao__foto { max-width: 20rem; margin-top: 2rem; }
+
+  .contato { grid-template-columns: 1fr; grid-template-rows: auto; border-radius: 1.5rem; }
+  .contato__foto { grid-row: auto; min-height: 0; height: auto; aspect-ratio: 4 / 3; }
+  .contato__texto { padding: 2rem 1.5rem 0; }
+  .contato__canais { padding: .5rem 1.5rem 2rem; }
 
   .sobre,
   .tcc__intro,
-  .formacao,
-  .contato { grid-template-columns: 1fr; }
+  .formacao { grid-template-columns: 1fr; }
 
   .sobre__foto { position: static; max-width: 22rem; }
 

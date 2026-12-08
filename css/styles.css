@@ -223,7 +223,13 @@ a { color: var(--ameixa); }
 }
 .foto-placeholder img { width: 96px; opacity: .7; }
 
-.sobre h2 { margin-bottom: 1.75rem; }
+.sobre h2 {
+  margin-bottom: 1.75rem;
+  font-size: clamp(1.6rem, .6rem + 2.2vw, 2.25rem);
+}
+@media (min-width: 761px) {
+  .sobre h2 { white-space: nowrap; }
+}
 
 .lead {
   font-family: var(--serif);

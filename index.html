@@ -193,34 +193,52 @@
           <span class="nota__numero">5,0</span>
           <span class="nota__texto">
             <span class="estrelas" aria-hidden="true">★★★★★</span>
-            Média de avaliações em 617 atendimentos pela Zenklub
+            Média de 38 avaliações em 617 atendimentos pela Zenklub
+            <a class="nota__link" href="https://zenklub.com.br/psicologos/francisca-benevides/" target="_blank" rel="noopener">Ver perfil na Zenklub</a>
           </span>
         </p>
       </div>
 
-      <!-- Os depoimentos são carregados de js/depoimentos.js -->
+      <!-- Avaliações aprovadas: as do site vêm do Supabase (js/avaliacoes.js),
+           as da Zenklub vêm de js/depoimentos.js -->
+      <p class="media-site" id="media-site" hidden></p>
       <ul class="depoimentos" id="lista-depoimentos"></ul>
 
       <div class="comentar">
         <div class="comentar__intro">
           <h3>Foi atendido(a) pela Francisca?</h3>
-          <p>Conte como foi a sua experiência. Os depoimentos passam por revisão antes de aparecer aqui, e você pode assinar só com as iniciais.</p>
+          <p>Deixe sua avaliação. Ela aparece aqui depois de revisada, e você pode assinar só com as iniciais.</p>
         </div>
 
-        <form class="form" id="form-depoimento" novalidate>
+        <form class="form" id="form-avaliacao" novalidate>
+          <fieldset class="notas">
+            <legend>Sua nota</legend>
+            <div class="notas__estrelas">
+              <input type="radio" id="nota-1" name="nota" value="1"><label for="nota-1" title="1 estrela"><span class="sr-only">1 estrela</span></label>
+              <input type="radio" id="nota-2" name="nota" value="2"><label for="nota-2" title="2 estrelas"><span class="sr-only">2 estrelas</span></label>
+              <input type="radio" id="nota-3" name="nota" value="3"><label for="nota-3" title="3 estrelas"><span class="sr-only">3 estrelas</span></label>
+              <input type="radio" id="nota-4" name="nota" value="4"><label for="nota-4" title="4 estrelas"><span class="sr-only">4 estrelas</span></label>
+              <input type="radio" id="nota-5" name="nota" value="5"><label for="nota-5" title="5 estrelas"><span class="sr-only">5 estrelas</span></label>
+            </div>
+          </fieldset>
           <div class="campo">
-            <label for="dep-nome">Nome ou iniciais</label>
-            <input id="dep-nome" name="nome" type="text" autocomplete="name" placeholder="Ex.: M. S." required>
+            <label for="av-nome">Nome ou iniciais</label>
+            <input id="av-nome" name="nome" type="text" autocomplete="name" maxlength="60" placeholder="Ex.: M. S." required>
           </div>
           <div class="campo">
-            <label for="dep-texto">Seu depoimento</label>
-            <textarea id="dep-texto" name="depoimento" rows="4" required></textarea>
+            <label for="av-texto">Comentário</label>
+            <textarea id="av-texto" name="comentario" rows="4" minlength="10" maxlength="1000" required></textarea>
+          </div>
+          <!-- Campo invisível contra robôs de spam -->
+          <div class="armadilha" aria-hidden="true">
+            <label for="av-site">Site</label>
+            <input id="av-site" name="site" type="text" tabindex="-1" autocomplete="off">
           </div>
           <label class="check">
-            <input type="checkbox" name="autorizacao" required>
-            <span>Autorizo a publicação deste depoimento no site.</span>
+            <input type="checkbox" name="autorizado" required>
+            <span>Autorizo a publicação desta avaliação no site.</span>
           </label>
-          <button class="btn btn--tinta" type="submit">Enviar depoimento</button>
+          <button class="btn btn--tinta" type="submit">Enviar avaliação</button>
           <p class="form__status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -346,5 +364,6 @@
 
   <script src="js/depoimentos.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/avaliacoes.js"></script>
 </body>
 </html>

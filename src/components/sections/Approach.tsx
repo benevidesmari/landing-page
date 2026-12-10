@@ -34,7 +34,7 @@ export function Approach() {
             <li key={etapa.titulo} className="relative pl-16 md:pr-6 md:pl-0">
               <span
                 aria-hidden="true"
-                className="absolute top-0 left-0 z-10 grid size-11 place-items-center rounded-full border border-lilas bg-papel font-serif text-t3 md:relative md:mb-6"
+                className="absolute top-0 left-0 z-10 grid size-11 place-items-center rounded-full border border-lilas bg-papel font-display text-t3 md:relative md:mb-6"
               >
                 {i + 1}
               </span>

@@ -30,7 +30,7 @@ export function Header() {
           className="flex items-center gap-3 text-tinta no-underline"
         >
           <Image src={logoLilas} alt="" width={44} height={35} loading="eager" unoptimized />
-          <span className="font-serif text-t3">Francisca Benevides</span>
+          <span className="font-display text-t3">Francisca Benevides</span>
         </a>
 
         <button

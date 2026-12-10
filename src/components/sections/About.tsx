@@ -37,7 +37,7 @@ export function About() {
         <h2 id="sobre-titulo" className="mb-7 text-sobre md:whitespace-nowrap">
           Olá, sou Francisca Benevides
         </h2>
-        <p className="font-serif text-t3 leading-normal">
+        <p className="font-display text-t3 leading-normal">
           Sou psicóloga clínica e atendo adultos com a Terapia Cognitivo-Comportamental. Meu
           compromisso é oferecer um espaço seguro e respeitoso para quem busca equilíbrio emocional
           e autoconhecimento.
@@ -61,7 +61,7 @@ export function About() {
             >
               <dt className="mb-1 text-t0 leading-snug text-pedra md:mb-0">{fato.rotulo}</dt>
               <dd
-                className={`inline font-serif leading-tight md:mt-2 md:block ${fato.menor ? "text-t3 md:pt-1.5" : "text-t4"}`}
+                className={`inline font-display font-light leading-tight md:mt-2 md:block ${fato.menor ? "text-t3 md:pt-1.5" : "text-t4"}`}
               >
                 {fato.valor}
               </dd>

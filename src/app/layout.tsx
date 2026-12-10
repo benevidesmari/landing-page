@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Nunito } from "next/font/google";
+import { Nunito, Outfit } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { SkipLink } from "@/components/layout/SkipLink";
@@ -9,10 +9,9 @@ import { dadosEstruturados } from "@/lib/structured-data";
 import "./globals.css";
 
 // Fontes servidas pelo próprio site (sem depender do Google Fonts no navegador)
-const fraunces = Fraunces({
+const outfit = Outfit({
   subsets: ["latin"],
-  axes: ["SOFT", "opsz"],
-  variable: "--font-fraunces",
+  variable: "--font-outfit",
   display: "swap",
 });
 
@@ -76,7 +75,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={site.idioma} className={`${fraunces.variable} ${nunito.variable}`}>
+    <html lang={site.idioma} className={`${outfit.variable} ${nunito.variable}`}>
       <body>
         <JsonLd data={dadosEstruturados()} />
         <SkipLink />

@@ -43,7 +43,7 @@
 
 /* Fontes carregadas pelo next/font no layout (variáveis definidas no <html>) */
 @theme inline {
-  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-outfit), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-sans: var(--font-nunito), system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -60,15 +60,13 @@
     color: var(--color-tinta);
     background: var(--color-papel);
     -webkit-font-smoothing: antialiased;
-    /* Fraunces na versão "macia" (cantos arredondados) */
-    font-variation-settings: "SOFT" 100;
   }
 
   h1,
   h2,
   h3 {
-    font-family: var(--font-serif);
-    font-weight: 400;
+    font-family: var(--font-display);
+    font-weight: 300;
     line-height: 1.15;
     text-wrap: balance;
   }
@@ -82,7 +80,7 @@
   }
   h3 {
     font-size: var(--text-t3);
-    font-weight: 500;
+    font-weight: 400;
   }
 
   p {

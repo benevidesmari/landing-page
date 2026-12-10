@@ -14,11 +14,11 @@ function TestimonialCard({ texto, autor, data, origem }: Depoimento) {
   return (
     <li className="mb-6 break-inside-avoid rounded-[1.25rem] bg-papel px-7 pt-7 pb-6 shadow-[0_1px_2px_rgba(35,26,58,0.06),0_12px_32px_-8px_rgba(35,26,58,0.22)]">
       <figure>
-        <span aria-hidden="true" className="mb-3 block font-serif text-5xl leading-[0.6] text-lilas">
+        <span aria-hidden="true" className="mb-3 block font-display text-5xl leading-[0.6] text-lilas">
           “
         </span>
         <blockquote>
-          <p className="mb-5 font-serif text-t2 leading-[1.55]">{texto}</p>
+          <p className="mb-5 font-display text-t2 leading-[1.55]">{texto}</p>
         </blockquote>
         <figcaption className="flex items-center gap-3 border-t border-linha pt-4 text-t0 font-semibold">
           <span
@@ -46,7 +46,7 @@ export function Testimonials() {
             O que dizem os pacientes
           </h2>
           <p className="m-0 flex max-w-none items-center gap-5">
-            <span className="font-serif text-t6 leading-none">{site.zenklub.nota}</span>
+            <span className="font-display text-t6 leading-none font-light">{site.zenklub.nota}</span>
             <span className="max-w-[18ch] text-t1 leading-snug">
               <span aria-hidden="true" className="mb-1 block text-t2 tracking-widest text-tinta">
                 ★★★★★

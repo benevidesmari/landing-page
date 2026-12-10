@@ -54,6 +54,7 @@ export const site = {
     atendimentos: 617,
     avaliacoes: 38,
     nota: "5,0",
+    notaNumero: 5,
   },
 
   cores: {

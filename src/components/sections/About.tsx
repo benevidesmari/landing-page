@@ -1,10 +1,18 @@
 import Image from "next/image";
 import fotoSobre from "@/assets/images/francisca-sobre.jpg";
+import { AnimatedRating } from "@/components/ui/AnimatedRating";
+import { CountUp } from "@/components/ui/CountUp";
 import { site } from "@/config/site";
 
 const FATOS = [
-  { rotulo: "Atendimentos pela Zenklub", valor: String(site.zenklub.atendimentos) },
-  { rotulo: "Nota dos pacientes na Zenklub", valor: site.zenklub.nota, estrelas: true },
+  {
+    rotulo: "Atendimentos pela Zenklub",
+    valor: <CountUp valor={site.zenklub.atendimentos} />,
+  },
+  {
+    rotulo: "Nota dos pacientes na Zenklub",
+    valor: <AnimatedRating nota={site.zenklub.notaNumero} />,
+  },
   { rotulo: "Registro profissional", valor: site.crp, menor: true },
 ];
 
@@ -56,14 +64,6 @@ export function About() {
                 className={`inline font-serif leading-tight md:mt-2 md:block ${fato.menor ? "text-t3 md:pt-1.5" : "text-t4"}`}
               >
                 {fato.valor}
-                {fato.estrelas && (
-                  <span
-                    aria-label="de 5 estrelas"
-                    className="ml-1.5 align-middle text-[0.6em] tracking-widest text-ameixa"
-                  >
-                    ★★★★★
-                  </span>
-                )}
               </dd>
             </div>
           ))}

@@ -6,7 +6,7 @@ import { linkWhatsapp } from "@/lib/whatsapp";
 
 /*
   Computador (a partir de 961px): mostra a arte completa do banner, com áreas
-  clicáveis transparentes em cima dos botões desenhados (posições em % da arte 1774x887).
+  clicáveis transparentes em cima dos botões desenhados (posições em % da arte 1720x914).
 
   Celular e tablet: mostra o recorte da foto, com o título e os botões em HTML embaixo.
   No computador esse texto continua no HTML, só escondido da tela, então o Google
@@ -43,7 +43,7 @@ export function Hero() {
           <img
             {...imagem}
             srcSet={srcSetCelular}
-            className="block h-[clamp(22rem,80vw,34rem)] w-full object-cover object-[55%_30%] lg:aspect-[1774/887] lg:h-auto lg:object-fill"
+            className="block h-[clamp(22rem,80vw,34rem)] w-full object-cover object-[55%_30%] lg:aspect-[1720/914] lg:h-auto lg:object-fill"
           />
         </picture>
 
@@ -51,13 +51,13 @@ export function Hero() {
           href={linkWhatsapp()}
           target="_blank"
           rel="noopener"
-          className="absolute top-[80.5%] left-[47.9%] hidden h-[7.5%] w-[18.7%] rounded-full transition hover:bg-white/12 hover:shadow-[0_8px_24px_-8px_rgba(35,26,58,0.6)] focus-visible:outline-3 focus-visible:outline-offset-4 lg:block"
+          className="absolute top-[76.48%] left-[47.67%] hidden h-[7%] w-[20.76%] rounded-full transition hover:bg-white/12 hover:shadow-[0_8px_24px_-8px_rgba(35,26,58,0.6)] focus-visible:outline-3 focus-visible:outline-offset-4 lg:block"
         >
           <span className="sr-only">Agendar pelo WhatsApp</span>
         </a>
         <a
           href="#tcc"
-          className="absolute top-[82%] left-[67.9%] hidden h-[5.3%] w-[15.5%] rounded-lg transition hover:bg-ameixa/8 focus-visible:outline-3 focus-visible:outline-offset-4 lg:block"
+          className="absolute top-[77.9%] left-[70.23%] hidden h-[4.38%] w-[15.7%] rounded-lg transition hover:bg-ameixa/8 focus-visible:outline-3 focus-visible:outline-offset-4 lg:block"
         >
           <span className="sr-only">Como a terapia funciona</span>
         </a>

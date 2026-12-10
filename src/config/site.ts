@@ -1,0 +1,64 @@
+/**
+ * Configuração central do site: dados da profissional, contato e SEO.
+ * Tudo o que aparece em mais de um lugar (metadados, dados estruturados,
+ * rodapé, botões) vem daqui, para nunca ficar desencontrado.
+ */
+
+/** Endereço oficial do site, sem barra no final. Veja o .env.example. */
+function resolverUrlDoSite(): string {
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
+  // Na Vercel, sem domínio próprio, usa o endereço de produção .vercel.app
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  }
+  return "http://localhost:3000";
+}
+
+export const site = {
+  url: resolverUrlDoSite(),
+  nome: "Francisca Benevides",
+  nomeCompleto: "Francisca G. Benevides Lopes de Oliveira",
+  profissao: "Psicóloga clínica",
+  abordagem: "Terapia Cognitivo-Comportamental (TCC)",
+  crp: "CRP 06/166808",
+  idioma: "pt-BR",
+  locale: "pt_BR",
+
+  titulo: "Francisca Benevides | Psicóloga em TCC para adultos",
+  descricao:
+    "Psicóloga clínica em Terapia Cognitivo-Comportamental (TCC). Atendo adultos com ansiedade, depressão e TDAH, e faço laudo para cirurgia bariátrica.",
+  palavrasChave: [
+    "psicóloga",
+    "psicóloga TCC",
+    "terapia cognitivo-comportamental",
+    "psicóloga para ansiedade",
+    "psicóloga para depressão",
+    "TDAH em adultos",
+    "laudo psicológico para cirurgia bariátrica",
+    "avaliação psicológica bariátrica",
+    "terapia para adultos",
+  ],
+
+  contato: {
+    telefone: "(11) 94392-0382",
+    telefoneInternacional: "+55 11 94392-0382",
+    whatsapp: "5511943920382",
+    email: "psicofranbenevides@gmail.com",
+  },
+
+  perfis: {
+    zenklub: "https://zenklub.com.br/psicologos/francisca-benevides/",
+  },
+
+  zenklub: {
+    atendimentos: 617,
+    avaliacoes: 38,
+    nota: "5,0",
+  },
+
+  cores: {
+    lilas: "#b9a0ff",
+    papel: "#fcfbff",
+    tinta: "#231a3a",
+  },
+} as const;

@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+/* ==========================================================
+   Tema do site: cores, fontes, tamanhos e espaçamentos.
+   Cada variável vira uma classe do Tailwind, por exemplo:
+   --color-lilas    → bg-lilas, text-lilas, border-lilas
+   --text-t3        → text-t3
+   --spacing-gutter → px-gutter
+   ========================================================== */
+@theme {
+  /* Cores */
+  --color-lilas: #b9a0ff;
+  --color-nevoa: #efe8ff;
+  --color-papel: #fcfbff;
+  --color-tinta: #231a3a;
+  --color-ameixa: #5b3fb8;
+  --color-pedra: #6b6482;
+  --color-linha: #dcd3f2;
+
+  /* Escala de texto (razão ~1.25) */
+  --text-t0: 0.875rem;
+  --text-t1: 1rem;
+  --text-t2: 1.125rem;
+  --text-t3: 1.375rem;
+  --text-t4: 1.75rem;
+  --text-t5: clamp(2rem, 1.4rem + 2.4vw, 2.75rem);
+  --text-t6: clamp(2.75rem, 1.6rem + 4.8vw, 4.75rem);
+  --text-banner: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);
+  --text-sobre: clamp(1.6rem, 0.6rem + 2.2vw, 2.25rem);
+
+  /* Espaçamentos */
+  --spacing-gutter: clamp(1.25rem, 4vw, 3rem);
+  --spacing-secao: clamp(4.5rem, 10vw, 8rem);
+
+  /* Largura máxima do conteúdo → max-w-site */
+  --container-site: 72rem;
+
+  /* Pontos de quebra: md = tablet (a partir de 761px), lg = computador (a partir de 961px) */
+  --breakpoint-*: initial;
+  --breakpoint-md: 761px;
+  --breakpoint-lg: 961px;
+}
+
+/* Fontes carregadas pelo next/font no layout (variáveis definidas no <html>) */
+@theme inline {
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-nunito), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-t2);
+    line-height: 1.6;
+    color: var(--color-tinta);
+    background: var(--color-papel);
+    -webkit-font-smoothing: antialiased;
+    /* Fraunces na versão "macia" (cantos arredondados) */
+    font-variation-settings: "SOFT" 100;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: var(--text-t6);
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    font-size: var(--text-t5);
+    letter-spacing: -0.01em;
+  }
+  h3 {
+    font-size: var(--text-t3);
+    font-weight: 500;
+  }
+
+  p {
+    margin-bottom: 1em;
+    max-width: 62ch;
+  }
+
+  a {
+    color: var(--color-ameixa);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ameixa);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+/* Peças que se repetem pelo site */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font: 500 var(--text-t1) / 1 var(--font-sans);
+    padding: 0.95rem 1.5rem;
+    border-radius: 999px;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+
+  .btn-tinta {
+    background: var(--color-tinta);
+    color: var(--color-papel);
+  }
+  .btn-tinta:hover {
+    background: var(--color-ameixa);
+  }
+
+  .link-sublinhado {
+    color: var(--color-tinta);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--color-lilas);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+  }
+  .link-sublinhado:hover {
+    text-decoration-color: var(--color-tinta);
+  }
+}

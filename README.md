@@ -1,21 +1,85 @@
 # Francisca Benevides · Psicóloga
 
-Site institucional da psicóloga Francisca Benevides (CRP 06/166808), feito em HTML, CSS e JavaScript puros, sem etapa de build.
+Site da psicóloga Francisca Benevides (CRP 06/166808), feito em **Next.js** (App Router) com **React**, **TypeScript** e **Tailwind CSS**, com foco em SEO.
+
+## Como rodar
+
+Requisito: [Node.js](https://nodejs.org) 20.9 ou mais recente.
+
+```bash
+npm install      # instala as dependências (só na primeira vez)
+npm run dev      # abre em http://localhost:3000 e atualiza a cada alteração
+```
+
+Outros comandos:
+
+```bash
+npm run build      # gera a versão de produção (o que vai para o ar)
+npm run start      # roda a versão de produção localmente, depois do build
+npm run lint       # procura problemas no código
+npm run typecheck  # confere os tipos do TypeScript
+```
 
 ## Estrutura
 
 ```
-index.html             página única
-css/styles.css         estilos (cores e tipografia nas variáveis do :root)
-js/main.js             menu mobile, depoimentos e ano do rodapé
-js/depoimentos.js      depoimentos exibidos no site (hoje, os da Zenklub)
-assets/                logos (lilás e preto) e pasta img/ para as fotos
+src/
+├── app/                      Rotas e arquivos especiais do Next.js
+│   ├── layout.tsx            HTML base, fontes, metadados de SEO e dados estruturados
+│   ├── page.tsx              Página inicial (monta as seções)
+│   ├── not-found.tsx         Página de erro 404
+│   ├── globals.css           Tema do Tailwind (cores, fontes, tamanhos) e estilos base
+│   ├── sitemap.ts            Gera o /sitemap.xml
+│   ├── robots.ts             Gera o /robots.txt
+│   ├── manifest.ts           Gera o /manifest.webmanifest
+│   ├── icon.svg              Ícone da aba do navegador
+│   ├── apple-icon.png        Ícone para a tela inicial do iPhone
+│   └── opengraph-image.jpg   Imagem que aparece ao compartilhar o link (WhatsApp, redes sociais)
+├── components/
+│   ├── layout/               Partes fixas: Header, Footer, SkipLink
+│   ├── sections/             Seções da página inicial, na ordem em que aparecem
+│   ├── seo/                  JsonLd (dados estruturados para o Google)
+│   └── ui/                   Peças pequenas reutilizáveis (ícones)
+├── content/                  Textos e listas do site: serviços, etapas da TCC, formação, depoimentos, menu
+├── config/site.ts            Dados centrais: nome, CRP, contato, título e descrição para o Google
+├── lib/                      Funções auxiliares (link do WhatsApp, dados estruturados)
+└── assets/
+    ├── brand/                Logos
+    └── images/               Fotos e banner
 ```
 
-## Como visualizar
+**Para mudar um texto, um curso ou um depoimento**, edite o arquivo correspondente em `src/content/`. Para mudar telefone, e-mail, título ou descrição do Google, edite `src/config/site.ts`.
 
-Abra o `index.html` no navegador, ou use a extensão Live Server do VS Code.
+## SEO: o que já está feito
 
-## Pendências
+- **HTML pronto no servidor:** o Google recebe a página completa, sem precisar executar JavaScript.
+- **Metadados:** título e descrição no tamanho que o Google exibe, URL canônica, Open Graph e Twitter Card com imagem de compartilhamento.
+- **Dados estruturados (schema.org):** `Person` (a psicóloga, com o CRP como credencial), `ProfessionalService` (os atendimentos) e `WebSite`.
+- **sitemap.xml e robots.txt** gerados automaticamente.
+- **Pré-visualizações fora do Google:** deploys de teste da Vercel recebem `noindex`, para não competirem com o site oficial.
+- **Desempenho (Core Web Vitals):** imagens otimizadas pelo `next/image` (AVIF/WebP, tamanhos por tela), foto do topo carregada com prioridade e fontes servidas pelo próprio site com `next/font`.
+- **Semântica e acessibilidade:** um único `h1`, títulos em ordem, textos alternativos nas imagens, atalho "Pular para o conteúdo" e menu acessível por teclado.
 
-- **Avaliações do Google:** trazer para a seção "O que dizem os pacientes".
+As notas da Zenklub **não** foram marcadas como estrelas nos dados estruturados de propósito: o Google não aceita avaliações de terceiros ou da própria empresa nesse formato e pode aplicar penalidade.
+
+## Publicar na Vercel
+
+1. Crie uma conta em [vercel.com](https://vercel.com) entrando com o GitHub.
+2. Clique em **Add New > Project** e importe o repositório `landing-page`.
+3. A Vercel detecta o Next.js sozinha. Clique em **Deploy**.
+
+A partir daí, cada `git push` na `main` atualiza o site, e cada branch ganha um link de pré-visualização.
+
+### Quando tiver domínio
+
+1. Na Vercel, em **Settings > Domains**, adicione o domínio e siga as instruções de DNS.
+2. Em **Settings > Environment Variables**, crie `NEXT_PUBLIC_SITE_URL` com o endereço completo, por exemplo `https://www.seudominio.com.br`.
+3. Faça um novo deploy.
+
+Sem essa variável, o site usa o endereço `.vercel.app` como oficial.
+
+## Próximos passos para ranquear
+
+- **Google Search Console:** cadastrar o site e enviar o sitemap (`/sitemap.xml`). É o que faz o Google descobrir e acompanhar o site.
+- **Perfil da Empresa no Google (Google Business Profile):** é o que mais pesa para aparecer em buscas como "psicóloga perto de mim" e no Google Maps. As avaliações do Google entram por aí.
+- **Domínio próprio:** ajuda na confiança e no ranqueamento a longo prazo.

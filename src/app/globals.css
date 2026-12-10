@@ -111,6 +111,38 @@
   }
 }
 
+/*
+  Desfoque nas bordas da tela: o elemento fica desfocado e apagado enquanto
+  entra pela borda de baixo ou sai pela de cima, e nítido no meio da tela.
+  Usa animação ligada à rolagem (animation-timeline: view()); onde o navegador
+  não suporta, o elemento simplesmente fica nítido.
+*/
+@keyframes desfoque-nas-bordas {
+  entry 0% {
+    opacity: 0.25;
+    filter: blur(6px);
+  }
+  entry 100% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  exit 0% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  exit 100% {
+    opacity: 0.25;
+    filter: blur(6px);
+  }
+}
+
+@utility desfoque-nas-bordas {
+  @supports (animation-timeline: view()) {
+    animation: desfoque-nas-bordas linear both;
+    animation-timeline: view();
+  }
+}
+
 /* Peças que se repetem pelo site */
 @layer components {
   .btn {

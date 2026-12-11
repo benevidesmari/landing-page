@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { EmailIcon, WhatsappIcon } from "@/components/ui/Icons";
+import { WhatsappIcon } from "@/components/ui/Icons";
 import { site } from "@/config/site";
 import { ASSUNTOS, MENSAGEM_PADRAO } from "@/content/mensagens";
 import { linkWhatsapp } from "@/lib/whatsapp";
@@ -16,22 +16,7 @@ export function ContactMessage() {
   const assunto = ASSUNTOS.find((a) => a.id === escolhido);
   const mensagem = assunto?.mensagem ?? MENSAGEM_PADRAO;
 
-  const canais = [
-    {
-      href: linkWhatsapp(mensagem),
-      rotulo: "WhatsApp",
-      valor: site.contato.telefone,
-      Icone: WhatsappIcon,
-      externo: true,
-    },
-    {
-      href: `mailto:${site.contato.email}?subject=${encodeURIComponent("Primeira consulta")}&body=${encodeURIComponent(mensagem)}`,
-      rotulo: "E-mail",
-      valor: site.contato.email,
-      Icone: EmailIcon,
-      externo: false,
-    },
-  ];
+  const linkEmail = `mailto:${site.contato.email}?subject=${encodeURIComponent("Primeira consulta")}&body=${encodeURIComponent(mensagem)}`;
 
   const todas = [MENSAGEM_PADRAO, ...ASSUNTOS.map((a) => a.mensagem)];
 
@@ -63,7 +48,7 @@ export function ContactMessage() {
 
       {/* Prévia da mensagem, como um balão de conversa. Todas as mensagens ficam
           empilhadas (invisíveis) para o balão não mudar de altura ao trocar. */}
-      <figure className="mt-5 mb-2">
+      <figure className="mt-5">
         <figcaption className="mb-2 text-[0.9rem] text-pedra">Sua mensagem vai assim:</figcaption>
         <div className="grid rounded-2xl rounded-bl-sm bg-papel px-4 py-3 text-tinta shadow-[0_1px_0_var(--color-linha)]">
           {todas.map((texto) => (
@@ -81,21 +66,23 @@ export function ContactMessage() {
         </div>
       </figure>
 
-      <ul>
-        {canais.map(({ href, rotulo, valor, Icone, externo }) => (
-          <li key={rotulo} className="border-b border-linha py-5">
-            <a
-              href={href}
-              {...(externo ? { target: "_blank", rel: "noopener" } : {})}
-              className="group flex items-center gap-[0.7rem] font-sans text-[clamp(0.9rem,4.1vw,1.125rem)] font-medium break-words text-tinta no-underline hover:text-ameixa md:gap-[0.85rem] md:text-t3"
-            >
-              <Icone className="size-9 flex-none rounded-full bg-papel p-[0.55rem] text-ameixa transition group-hover:bg-lilas group-hover:text-tinta md:size-10" />
-              <span className="sr-only">{rotulo}: </span>
-              {valor}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <a
+        href={linkWhatsapp(mensagem)}
+        target="_blank"
+        rel="noopener"
+        className="btn btn-tinta mt-3 w-full gap-[0.6rem] md:w-auto"
+      >
+        <WhatsappIcon className="size-5" />
+        Enviar pelo WhatsApp
+      </a>
+
+      <p className="mt-5 text-[0.95rem] text-pedra">
+        Ou escreva para{" "}
+        <a href={linkEmail} className="link-sublinhado whitespace-nowrap">
+          {site.contato.email}
+        </a>
+        .
+      </p>
     </div>
   );
 }

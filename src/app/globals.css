@@ -57,6 +57,35 @@
     }
   }
 
+  /* Borboleta: asas batendo de vez em quando → animate-asas */
+  --animate-asas: asas 2.6s ease-in-out infinite;
+  @keyframes asas {
+    0%,
+    40%,
+    100% {
+      transform: scaleX(1);
+    }
+    10%,
+    30% {
+      transform: scaleX(0.35);
+    }
+    20% {
+      transform: scaleX(1);
+    }
+  }
+
+  /* Borboleta: flutuando no ar → animate-flutuar */
+  --animate-flutuar: flutuar 4s ease-in-out infinite;
+  @keyframes flutuar {
+    0%,
+    100% {
+      transform: translateY(0) rotate(-4deg);
+    }
+    50% {
+      transform: translateY(-6px) rotate(3deg);
+    }
+  }
+
   /* Largura máxima do conteúdo → max-w-site */
   --container-site: 72rem;
 

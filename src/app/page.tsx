@@ -1,3 +1,4 @@
+import { ButterflyThread } from "@/components/layout/ButterflyThread";
 import { About } from "@/components/sections/About";
 import { Approach } from "@/components/sections/Approach";
 import { Contact } from "@/components/sections/Contact";
@@ -8,7 +9,9 @@ import { Testimonials } from "@/components/sections/Testimonials";
 
 export default function HomePage() {
   return (
-    <main id="conteudo">
+    <main id="conteudo" className="relative">
+      {/* Linha decorativa que percorre a página até a borboleta do contato */}
+      <ButterflyThread />
       <Hero />
       <About />
       <Approach />

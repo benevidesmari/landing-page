@@ -1,5 +1,6 @@
 import Image from "next/image";
 import fotoContato from "@/assets/images/francisca-contato.jpg";
+import { ArrivingButterfly } from "@/components/ui/ArrivingButterfly";
 import { EmailIcon, WhatsappIcon } from "@/components/ui/Icons";
 import { site } from "@/config/site";
 import { linkWhatsapp } from "@/lib/whatsapp";
@@ -37,7 +38,9 @@ export function Contact() {
           className="aspect-[4/3] h-auto w-full object-cover object-[50%_22%] md:row-span-2 md:aspect-auto md:h-full md:min-h-[26rem] md:object-[50%_35%]"
         />
 
-        <div className="px-6 pt-8 md:pt-[clamp(2.5rem,5vw,4rem)] md:pr-[clamp(1.5rem,4vw,3.5rem)] md:pl-0">
+        <div className="relative px-6 pt-8 md:pt-[clamp(2.5rem,5vw,4rem)] md:pr-[clamp(1.5rem,4vw,3.5rem)] md:pl-0">
+          {/* Borboleta que chega voando: ponto final da linha que percorre a página */}
+          <ArrivingButterfly className="absolute top-5 right-5 w-12 md:top-6 md:right-6 md:w-16" />
           <h2 id="contato-titulo" className="mb-5 text-t6">
             Vamos conversar?
           </h2>

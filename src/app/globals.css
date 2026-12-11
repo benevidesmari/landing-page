@@ -32,6 +32,14 @@
   --spacing-gutter: clamp(1.25rem, 4vw, 3rem);
   --spacing-secao: clamp(4.5rem, 10vw, 8rem);
 
+  /* Cursor de digitação piscando → animate-piscar */
+  --animate-piscar: piscar 1s steps(2, start) infinite;
+  @keyframes piscar {
+    to {
+      visibility: hidden;
+    }
+  }
+
   /* Largura máxima do conteúdo → max-w-site */
   --container-site: 72rem;
 

@@ -1,3 +1,4 @@
+import { ThoughtReframe } from "@/components/sections/ThoughtReframe";
 import { RevealList } from "@/components/ui/RevealList";
 import { ETAPAS } from "@/content/abordagem";
 
@@ -45,6 +46,8 @@ export function Approach() {
             </p>
           </div>
         </div>
+
+        <ThoughtReframe />
 
         <RevealList className="mt-[clamp(3rem,7vw,5rem)] grid gap-y-10 md:grid-cols-2 md:gap-y-14 lg:grid-cols-4">
           {ETAPAS.map((etapa, i) => {

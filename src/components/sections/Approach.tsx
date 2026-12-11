@@ -1,3 +1,4 @@
+import { ThoughtCycle } from "@/components/sections/ThoughtCycle";
 import { ThoughtReframe } from "@/components/sections/ThoughtReframe";
 import { RevealList } from "@/components/ui/RevealList";
 import { ETAPAS } from "@/content/abordagem";
@@ -46,6 +47,8 @@ export function Approach() {
             </p>
           </div>
         </div>
+
+        <ThoughtCycle />
 
         <ThoughtReframe />
 

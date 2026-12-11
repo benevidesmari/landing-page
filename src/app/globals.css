@@ -40,6 +40,23 @@
     }
   }
 
+  /* Texto novo entrando suavemente → animate-surgir */
+  --animate-surgir: surgir 0.45s ease-out both;
+  @keyframes surgir {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  /* Tracejado correndo ao longo de uma linha → animate-fluxo */
+  --animate-fluxo: fluxo 1.2s linear infinite;
+  @keyframes fluxo {
+    to {
+      stroke-dashoffset: -28;
+    }
+  }
+
   /* Largura máxima do conteúdo → max-w-site */
   --container-site: 72rem;
 

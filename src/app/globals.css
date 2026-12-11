@@ -40,6 +40,20 @@
     }
   }
 
+  /* Pontinhos de "digitando…" → animate-pontinhos */
+  --animate-pontinhos: pontinhos 0.9s ease-in-out infinite;
+  @keyframes pontinhos {
+    0%,
+    100% {
+      opacity: 0.35;
+      transform: translateY(0);
+    }
+    40% {
+      opacity: 1;
+      transform: translateY(-3px);
+    }
+  }
+
   /* Texto novo entrando suavemente → animate-surgir */
   --animate-surgir: surgir 0.45s ease-out both;
   @keyframes surgir {

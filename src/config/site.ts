@@ -51,7 +51,7 @@ export const site = {
   },
 
   zenklub: {
-    atendimentos: 617,
+    atendimentos: 625,
     avaliacoes: 38,
     nota: "5,0",
     notaNumero: 5,

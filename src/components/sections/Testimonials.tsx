@@ -19,6 +19,7 @@ const ESPALHADO = [
   { x: 25, y: 80, giro: -8 },
   { x: 60, y: 130, giro: 6 },
   { x: -45, y: 100, giro: -5 },
+  { x: 35, y: 120, giro: 8 },
 ];
 
 const ENTRADA = [
@@ -58,19 +59,19 @@ function TestimonialCard({ texto, autor, data, origem, indice }: TestimonialCard
     .join(", ");
 
   return (
-    <RevealItem style={estiloDeEntrada(indice)} className={`mb-6 break-inside-avoid ${ENTRADA}`}>
+    <RevealItem style={estiloDeEntrada(indice)} className={`flex ${ENTRADA}`}>
       {/* Destaque ao passar o mouse (só em aparelhos com mouse) */}
-      <figure className={`group/card rounded-[1.25rem] bg-papel px-7 pt-7 pb-6 shadow-[0_1px_2px_rgba(35,26,58,0.06),0_12px_32px_-8px_rgba(35,26,58,0.22)] transition duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-[0_2px_4px_rgba(35,26,58,0.08),0_24px_48px_-12px_rgba(35,26,58,0.4)] ${DESFOQUE_VIZINHOS} ${DESFOQUE_NAS_BORDAS}`}>
+      <figure className={`group/card flex w-full flex-col rounded-[1.25rem] bg-papel px-7 pt-7 pb-6 shadow-[0_1px_2px_rgba(35,26,58,0.06),0_12px_32px_-8px_rgba(35,26,58,0.22)] transition duration-300 ease-out hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-[0_2px_4px_rgba(35,26,58,0.08),0_24px_48px_-12px_rgba(35,26,58,0.4)] ${DESFOQUE_VIZINHOS} ${DESFOQUE_NAS_BORDAS}`}>
         <span
           aria-hidden="true"
           className="mb-3 block font-display text-5xl leading-[0.6] text-lilas transition-colors duration-300 group-hover/card:text-ameixa"
         >
           “
         </span>
-        <blockquote>
-          <p className="mb-5 font-display text-t2 leading-[1.55]">{texto}</p>
+        <blockquote className="mb-5">
+          <p className="m-0 font-display text-t2 leading-[1.55]">{texto}</p>
         </blockquote>
-        <figcaption className="flex items-center gap-3 border-t border-linha pt-4 text-t0 font-semibold">
+        <figcaption className="mt-auto flex items-center gap-3 border-t border-linha pt-4 text-t0 font-semibold">
           <span
             aria-hidden="true"
             className="grid size-9 flex-none place-items-center rounded-full bg-nevoa font-semibold text-ameixa"
@@ -116,7 +117,8 @@ export function Testimonials() {
         </div>
 
         {DEPOIMENTOS.length > 0 && (
-          <ul className="group/lista mt-[clamp(3rem,6vw,4.5rem)] columns-[3_18rem] gap-x-6">
+          // Grade: os cards de uma mesma linha têm a mesma altura e o nome fica sempre embaixo
+          <ul className="group/lista mt-[clamp(3rem,6vw,4.5rem)] grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {DEPOIMENTOS.map((depoimento, i) => (
               <TestimonialCard key={`${depoimento.autor}-${depoimento.data}`} {...depoimento} indice={i} />
             ))}

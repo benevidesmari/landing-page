@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   images: {
     // Formatos modernos e mais leves, quando o navegador aceita
     formats: ["image/avif", "image/webp"],
+    // Capa do vídeo de apresentação, vinda do YouTube
+    remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" }],
   },
 };
 

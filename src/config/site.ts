@@ -57,6 +57,12 @@ export const site = {
     notaNumero: 5,
   },
 
+  /** Vídeo de apresentação (YouTube, canal da Zenklub) */
+  video: {
+    id: "yNVeGTfwEZE",
+    titulo: "Psicóloga Francisca Benevides | Zenklub",
+  },
+
   cores: {
     lilas: "#b9a0ff",
     papel: "#fcfbff",

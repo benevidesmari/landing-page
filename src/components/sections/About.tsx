@@ -2,6 +2,7 @@ import Image from "next/image";
 import fotoSobre from "@/assets/images/francisca-sobre.jpg";
 import { AnimatedRating } from "@/components/ui/AnimatedRating";
 import { CountUp } from "@/components/ui/CountUp";
+import { VideoPresentation } from "@/components/ui/VideoPresentation";
 import { site } from "@/config/site";
 
 const FATOS = [
@@ -53,7 +54,10 @@ export function About() {
           bariátrica.
         </p>
 
-        <dl className="mt-12 grid border-t border-linha md:grid-cols-3">
+        {/* Vídeo de apresentação: só carrega o player quando a pessoa clica */}
+        <VideoPresentation />
+
+        <dl className="mt-2 grid border-t border-linha md:grid-cols-3">
           {FATOS.map((fato, i) => (
             <div
               key={fato.rotulo}

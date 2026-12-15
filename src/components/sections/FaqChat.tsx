@@ -34,7 +34,7 @@ export function FaqChat() {
   };
 
   return (
-    <ul className="flex flex-col gap-4 rounded-3xl bg-nevoa p-4 sm:p-6 md:rounded-[2rem] md:p-8">
+    <ul className="flex flex-col gap-4 rounded-3xl bg-papel p-4 shadow-[0_12px_32px_-12px_rgba(35,26,58,0.18)] sm:p-6 md:rounded-[2rem] md:p-8">
       {PERGUNTAS.map(({ id, pergunta, resposta }) => {
         const aberta = abertas.includes(id);
         const esperando = digitando === id;
@@ -73,7 +73,7 @@ export function FaqChat() {
                     sizes="36px"
                     className="size-9 flex-none rounded-full object-cover object-top"
                   />
-                  <div className="max-w-[46ch] rounded-2xl rounded-bl-sm bg-papel px-4 py-3 text-[0.95rem] text-tinta md:text-base shadow-[0_1px_0_var(--color-linha)]">
+                  <div className="max-w-[46ch] rounded-2xl rounded-bl-sm bg-nevoa px-4 py-3 text-[0.95rem] text-tinta md:text-base">
                     {esperando ? (
                       // "Digitando…": três pontinhos antes da resposta chegar
                       <span aria-hidden="true" className="flex h-[1.6em] items-center gap-1">

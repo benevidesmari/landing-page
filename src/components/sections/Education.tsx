@@ -11,7 +11,7 @@ export function Education() {
         <h2 id="form-titulo" className="mb-4 max-w-[10ch]">
           Formação e certificações
         </h2>
-        <p className="mb-0 text-t1 text-pedra">Toque ou clique em um livro para ver os detalhes.</p>
+        <p className="mb-0 text-t1 text-pedra">Toque ou clique em um livro para abri-lo.</p>
       </div>
 
       <Bookshelf />

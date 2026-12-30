@@ -27,13 +27,13 @@ export const PERGUNTAS: Pergunta[] = [
     id: "convenio",
     pergunta: "Você atende por convênio?",
     resposta:
-      "Atendo particular e também por convênio. Me mande uma mensagem com o nome do seu plano que eu confirmo para você. Em todas as sessões eu emito nota fiscal.",
+      "Atendo particular e também por convênio (por reembolso). Me mande uma mensagem com o nome do seu plano que eu confirmo para você. Em todas as sessões eu emito nota fiscal.",
   },
   {
     id: "primeira",
     pergunta: "Como é o primeiro encontro?",
     resposta:
-      "É uma conversa de 30 minutos para a gente se conhecer, sem compromisso. Você me conta o que está buscando, tira suas dúvidas e, se fizer sentido seguir, combinamos os horários e os valores.",
+      "É uma conversa de 15 minutos para a gente se conhecer, sem compromisso. Você me conta o que está buscando, tira suas dúvidas e, se fizer sentido seguir, combinamos os horários e os valores.",
   },
   {
     id: "bariatrica",

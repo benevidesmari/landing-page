@@ -41,12 +41,6 @@ export const FORMACAO: Formacao[] = [
     ano: "2023",
   },
   {
-    lombada: "Instituto Amare",
-    curso: "Psicóloga parceira do Instituto Amare de Psicologia",
-    instituicao: "Atendimento clínico, plantão psicológico e avaliação para cirurgia bariátrica",
-    ano: "2022",
-  },
-  {
     lombada: "Dependência química",
     curso: "Terapia Cognitivo-Comportamental: Dependência Química",
     instituicao: "Wainer Psicologia",

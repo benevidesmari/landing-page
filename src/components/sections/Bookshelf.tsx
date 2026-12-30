@@ -26,7 +26,7 @@ const CORES = [
   "bg-pedra text-papel",
   "bg-[#a48cf0] text-tinta",
 ];
-const ALTURAS = ["h-[92%]", "h-full", "h-[86%]", "h-[96%]", "h-[89%]", "h-full", "h-[84%]", "h-[94%]", "h-[88%]"];
+const ALTURAS = ["h-[92%]", "h-full", "h-[86%]", "h-[96%]", "h-[89%]", "h-full", "h-[97%]", "h-[90%]", "h-[88%]"];
 
 const ENTRADA =
   "group-data-[estado=oculto]:translate-y-8 group-data-[estado=oculto]:opacity-0 group-data-[estado=visivel]:transition group-data-[estado=visivel]:duration-500 group-data-[estado=visivel]:ease-out group-data-[estado=visivel]:delay-(--atraso)";
@@ -165,7 +165,7 @@ export function Bookshelf() {
                   )}
                   <span
                     aria-hidden="true"
-                    className="block max-h-full rotate-180 overflow-hidden text-[0.7rem] leading-tight font-semibold text-ellipsis whitespace-nowrap [writing-mode:vertical-rl] md:text-[0.85rem]"
+                    className="block max-h-full rotate-180 overflow-hidden text-center text-[0.7rem] leading-tight font-semibold [text-wrap:balance] [writing-mode:vertical-rl] md:text-[0.85rem]"
                   >
                     {item.lombada}
                   </span>

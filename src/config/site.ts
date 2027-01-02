@@ -1,4 +1,11 @@
 /**
+ * O site está em uma pré-visualização (deploy de teste), e não no endereço oficial?
+ * Na Netlify, CONTEXT vale "production" só no site oficial; as prévias de Pull
+ * Request e de outras branches não devem aparecer no Google.
+ */
+export const ehPreview = Boolean(process.env.CONTEXT) && process.env.CONTEXT !== "production";
+
+/**
  * Configuração central do site: dados da profissional, contato e SEO.
  * Tudo o que aparece em mais de um lugar (metadados, dados estruturados,
  * rodapé, botões) vem daqui, para nunca ficar desencontrado.
@@ -7,10 +14,9 @@
 /** Endereço oficial do site, sem barra no final. Veja o .env.example. */
 function resolverUrlDoSite(): string {
   if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, "");
-  // Na Vercel, sem domínio próprio, usa o endereço de produção .vercel.app
-  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
-    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
-  }
+  // Na Netlify, sem essa variável, usa o endereço principal do site (o domínio
+  // próprio, se houver, ou o .netlify.app). A Netlify preenche URL no build.
+  if (process.env.URL && process.env.NETLIFY) return process.env.URL.replace(/\/$/, "");
   return "http://localhost:3000";
 }
 

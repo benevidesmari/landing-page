@@ -70,7 +70,7 @@ src/
 - **Dados estruturados (schema.org):** `Person` (a psicóloga, com o CRP como credencial), `ProfessionalService` (os atendimentos online), `WebSite`, `FAQPage` (perguntas frequentes) e `VideoObject` (vídeo de apresentação).
 - **Palavra-chave "online":** título, descrição e texto de apresentação citam o atendimento online, que é como as pessoas buscam ("psicóloga online", "terapia online").
 - **sitemap.xml e robots.txt** gerados automaticamente.
-- **Pré-visualizações fora do Google:** deploys de teste da Vercel recebem `noindex`, para não competirem com o site oficial.
+- **Pré-visualizações fora do Google:** deploys de teste da Netlify recebem `noindex`, para não competirem com o site oficial.
 - **Desempenho (Core Web Vitals):** imagens otimizadas pelo `next/image` (AVIF/WebP, tamanhos por tela), foto do topo carregada com prioridade e fontes servidas pelo próprio site com `next/font`.
 - **Segurança:** cabeçalhos HTTP em todas as páginas (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`), configurados no `next.config.ts`.
 - **Privacidade:** sem cookies nem rastreamento. O vídeo usa o YouTube sem cookies e só carrega quando a pessoa clica em play.
@@ -78,27 +78,32 @@ src/
 
 As notas da Zenklub **não** foram marcadas como estrelas nos dados estruturados de propósito: o Google não aceita avaliações de terceiros ou da própria empresa nesse formato e pode aplicar penalidade.
 
-## Publicar na Vercel
+## Publicar na Netlify
 
-1. Crie uma conta em [vercel.com](https://vercel.com) entrando com o GitHub.
-2. Clique em **Add New > Project** e importe o repositório `landing-page`.
-3. A Vercel detecta o Next.js sozinha. Clique em **Deploy**.
+O site fica hospedado na [Netlify](https://www.netlify.com), no plano gratuito, que permite uso comercial. (O plano gratuito da Vercel é só para projetos pessoais e não comerciais.)
 
-A partir daí, cada `git push` na `main` atualiza o site, e cada branch ganha um link de pré-visualização.
+1. Crie uma conta em [netlify.com](https://app.netlify.com/signup) entrando com o GitHub.
+2. Clique em **Add new site > Import an existing project**, escolha **GitHub** e o repositório `landing-page`.
+3. Confira se a branch é `main`. O resto vem do `netlify.toml`. Clique em **Deploy**.
+
+A partir daí, cada `git push` na `main` atualiza o site, e cada Pull Request ganha um link de pré-visualização.
+
+**Pré-visualizações fora do Google:** deploys de teste (Pull Requests e outras branches) recebem `noindex` e um `robots.txt` que bloqueia tudo, para não competirem com o site oficial. Isso é decidido pela variável `CONTEXT`, que a Netlify preenche sozinha.
+
+### Quando tiver domínio
+
+1. Registre o domínio no [Registro.br](https://registro.br), de preferência no CPF da profissional.
+2. Na Netlify, em **Domain management > Add a domain**, adicione o domínio e siga as instruções de DNS que aparecem lá (configuradas no painel do Registro.br).
+3. Em **Site configuration > Environment variables**, crie `NEXT_PUBLIC_SITE_URL` com o endereço completo, por exemplo `https://psicofran.com.br`.
+4. Faça um novo deploy (**Deploys > Trigger deploy**).
+
+Sem essa variável, o site usa o endereço principal configurado na Netlify.
 
 ### Depois de publicar
 
 1. Cadastre o site no [Google Search Console](https://search.google.com/search-console) e envie o endereço do `sitemap.xml`.
 2. Crie o [Perfil da Empresa no Google](https://www.google.com/business/) como atendimento online (sem endereço público).
 3. Confira os dados estruturados no [Teste de pesquisa aprimorada](https://search.google.com/test/rich-results).
-
-### Quando tiver domínio
-
-1. Na Vercel, em **Settings > Domains**, adicione o domínio e siga as instruções de DNS.
-2. Em **Settings > Environment Variables**, crie `NEXT_PUBLIC_SITE_URL` com o endereço completo, por exemplo `https://www.seudominio.com.br`.
-3. Faça um novo deploy.
-
-Sem essa variável, o site usa o endereço `.vercel.app` como oficial.
 
 ## Próximos passos para ranquear
 

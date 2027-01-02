@@ -1,0 +1,11 @@
+# Configuração de publicação na Netlify.
+# A Netlify reconhece o Next.js e instala o adaptador oficial sozinha:
+# as imagens (next/image), os cabeçalhos do next.config.ts e o sitemap funcionam como estão.
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Mesma versão mínima do Node pedida no README
+  NODE_VERSION = "22"

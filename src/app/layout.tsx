@@ -4,7 +4,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { site } from "@/config/site";
+import { ehPreview, site } from "@/config/site";
 import { dadosEstruturados } from "@/lib/structured-data";
 import "./globals.css";
 
@@ -20,9 +20,6 @@ const nunito = Nunito({
   variable: "--font-nunito",
   display: "swap",
 });
-
-// Deploys de pré-visualização da Vercel não devem aparecer no Google
-const ehPreview = Boolean(process.env.VERCEL_ENV) && process.env.VERCEL_ENV !== "production";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

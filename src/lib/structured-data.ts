@@ -14,6 +14,7 @@ export function dadosEstruturados() {
     site: `${site.url}/#website`,
     pessoa: `${site.url}/#francisca`,
     servico: `${site.url}/#atendimento`,
+    video: `${site.url}/#video`,
   };
   const imagem = `${site.url}${fotoSobre.src}`;
   const servicos = [
@@ -74,6 +75,8 @@ export function dadosEstruturados() {
         url: site.url,
         image: imagem,
         description: site.descricao,
+        // Atendimento 100% online, por videochamada
+        serviceType: "Psicoterapia online",
         email: site.contato.email,
         telephone: site.contato.telefoneInternacional,
         areaServed: { "@type": "Country", name: "Brasil" },
@@ -88,6 +91,19 @@ export function dadosEstruturados() {
             itemOffered: { "@type": "Service", name: s.nome, description: s.descricao },
           })),
         },
+      },
+      {
+        "@type": "VideoObject",
+        "@id": ids.video,
+        name: site.video.titulo,
+        description: site.video.descricao,
+        thumbnailUrl: `https://i.ytimg.com/vi/${site.video.id}/hqdefault.jpg`,
+        uploadDate: site.video.publicadoEm,
+        duration: site.video.duracao,
+        embedUrl: `https://www.youtube-nocookie.com/embed/${site.video.id}`,
+        contentUrl: `https://www.youtube.com/watch?v=${site.video.id}`,
+        inLanguage: site.idioma,
+        about: { "@id": ids.pessoa },
       },
     ],
   };

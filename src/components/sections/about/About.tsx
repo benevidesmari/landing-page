@@ -39,8 +39,8 @@ export function About() {
           Olá, sou Francisca Benevides
         </h2>
         <p className="font-display text-t3 leading-normal">
-          Sou psicóloga clínica e atendo adultos com a Terapia Cognitivo-Comportamental. Meu
-          compromisso é oferecer um espaço seguro e respeitoso para quem busca equilíbrio emocional
+          Sou psicóloga clínica e atendo adultos online com a Terapia Cognitivo-Comportamental.
+          Meu compromisso é oferecer um espaço seguro e respeitoso para quem busca equilíbrio emocional
           e autoconhecimento.
         </p>
         <p>

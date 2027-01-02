@@ -11,6 +11,8 @@ npm install      # instala as dependências (só na primeira vez)
 npm run dev      # abre em http://localhost:3000 e atualiza a cada alteração
 ```
 
+Para abrir pelo celular na mesma rede, use o IP do computador (por exemplo `http://192.168.1.42:3000`). Esse IP precisa estar em `allowedDevOrigins`, no `next.config.ts`; sem isso, a página abre mas os botões e animações não funcionam.
+
 Outros comandos:
 
 ```bash
@@ -36,11 +38,22 @@ src/
 │   ├── apple-icon.png        Ícone para a tela inicial do iPhone
 │   └── opengraph-image.jpg   Imagem que aparece ao compartilhar o link (WhatsApp, redes sociais)
 ├── components/
-│   ├── layout/               Partes fixas: Header, Footer, SkipLink
-│   ├── sections/             Seções da página inicial, na ordem em que aparecem
+│   ├── layout/               Partes fixas de toda página: Header, Footer, SkipLink
+│   ├── sections/             Uma pasta por seção da página inicial, na ordem em que aparecem
+│   │   ├── hero/             Banner do topo
+│   │   ├── about/            "Quem sou", números da Zenklub e vídeo de apresentação
+│   │   ├── pause/            Pausa para respirar
+│   │   ├── approach/         A TCC: reformulação de pensamentos, triângulo e etapas
+│   │   ├── services/         Com o que posso ajudar
+│   │   ├── testimonials/     Depoimentos
+│   │   ├── education/        Formação em forma de estante
+│   │   ├── faq/              Perguntas frequentes em formato de conversa
+│   │   └── contact/          Contato e "monte sua primeira mensagem"
+│   ├── decor/                Borboleta e a linha que percorre a página (só decoração)
 │   ├── seo/                  JsonLd (dados estruturados para o Google)
-│   └── ui/                   Peças pequenas reutilizáveis (ícones)
-├── content/                  Textos e listas do site: serviços, etapas da TCC, formação, depoimentos, menu
+│   └── ui/                   Peças pequenas reutilizáveis: ícones, contador, animações de entrada
+├── hooks/                    useReveal (animar ao entrar na tela) e useCountUp (contador)
+├── content/                  Textos e listas do site: serviços, TCC, formação, depoimentos, perguntas, mensagens, menu
 ├── config/site.ts            Dados centrais: nome, CRP, contato, título e descrição para o Google
 ├── lib/                      Funções auxiliares (link do WhatsApp, dados estruturados)
 └── assets/
@@ -54,10 +67,13 @@ src/
 
 - **HTML pronto no servidor:** o Google recebe a página completa, sem precisar executar JavaScript.
 - **Metadados:** título e descrição no tamanho que o Google exibe, URL canônica, Open Graph e Twitter Card com imagem de compartilhamento.
-- **Dados estruturados (schema.org):** `Person` (a psicóloga, com o CRP como credencial), `ProfessionalService` (os atendimentos) e `WebSite`.
+- **Dados estruturados (schema.org):** `Person` (a psicóloga, com o CRP como credencial), `ProfessionalService` (os atendimentos online), `WebSite`, `FAQPage` (perguntas frequentes) e `VideoObject` (vídeo de apresentação).
+- **Palavra-chave "online":** título, descrição e texto de apresentação citam o atendimento online, que é como as pessoas buscam ("psicóloga online", "terapia online").
 - **sitemap.xml e robots.txt** gerados automaticamente.
 - **Pré-visualizações fora do Google:** deploys de teste da Vercel recebem `noindex`, para não competirem com o site oficial.
 - **Desempenho (Core Web Vitals):** imagens otimizadas pelo `next/image` (AVIF/WebP, tamanhos por tela), foto do topo carregada com prioridade e fontes servidas pelo próprio site com `next/font`.
+- **Segurança:** cabeçalhos HTTP em todas as páginas (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`), configurados no `next.config.ts`.
+- **Privacidade:** sem cookies nem rastreamento. O vídeo usa o YouTube sem cookies e só carrega quando a pessoa clica em play.
 - **Semântica e acessibilidade:** um único `h1`, títulos em ordem, textos alternativos nas imagens, atalho "Pular para o conteúdo" e menu acessível por teclado.
 
 As notas da Zenklub **não** foram marcadas como estrelas nos dados estruturados de propósito: o Google não aceita avaliações de terceiros ou da própria empresa nesse formato e pode aplicar penalidade.
@@ -69,6 +85,12 @@ As notas da Zenklub **não** foram marcadas como estrelas nos dados estruturados
 3. A Vercel detecta o Next.js sozinha. Clique em **Deploy**.
 
 A partir daí, cada `git push` na `main` atualiza o site, e cada branch ganha um link de pré-visualização.
+
+### Depois de publicar
+
+1. Cadastre o site no [Google Search Console](https://search.google.com/search-console) e envie o endereço do `sitemap.xml`.
+2. Crie o [Perfil da Empresa no Google](https://www.google.com/business/) como atendimento online (sem endereço público).
+3. Confira os dados estruturados no [Teste de pesquisa aprimorada](https://search.google.com/test/rich-results).
 
 ### Quando tiver domínio
 

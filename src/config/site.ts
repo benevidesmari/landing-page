@@ -24,11 +24,13 @@ export const site = {
   idioma: "pt-BR",
   locale: "pt_BR",
 
-  titulo: "Francisca Benevides | Psicóloga em TCC para adultos",
+  titulo: "Francisca Benevides | Psicóloga online em TCC para adultos",
   descricao:
-    "Psicóloga clínica em Terapia Cognitivo-Comportamental (TCC). Atendo adultos com ansiedade, depressão e TDAH, e faço laudo para cirurgia bariátrica.",
+    "Psicóloga online em Terapia Cognitivo-Comportamental (TCC). Atendo adultos com ansiedade, depressão e TDAH, e faço laudo para cirurgia bariátrica.",
   palavrasChave: [
     "psicóloga",
+    "psicóloga online",
+    "terapia online",
     "psicóloga TCC",
     "terapia cognitivo-comportamental",
     "psicóloga para ansiedade",
@@ -61,6 +63,11 @@ export const site = {
   video: {
     id: "yNVeGTfwEZE",
     titulo: "Psicóloga Francisca Benevides | Zenklub",
+    descricao:
+      "Francisca Benevides se apresenta: psicóloga que atende adultos com a Terapia Cognitivo-Comportamental.",
+    // Dados do YouTube, usados na marcação de vídeo para o Google
+    publicadoEm: "2025-10-24T15:10:45-07:00",
+    duracao: "PT54S",
   },
 
   cores: {

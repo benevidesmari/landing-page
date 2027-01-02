@@ -1,6 +1,6 @@
 "use client";
 
-import { Butterfly } from "@/components/ui/Butterfly";
+import { Butterfly } from "@/components/decor/Butterfly";
 import { useReveal } from "@/hooks/useReveal";
 
 type ArrivingButterflyProps = {

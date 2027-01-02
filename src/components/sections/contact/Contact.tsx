@@ -1,7 +1,7 @@
 import Image from "next/image";
 import fotoContato from "@/assets/images/francisca-contato.jpg";
-import { ArrivingButterfly } from "@/components/ui/ArrivingButterfly";
-import { ContactMessage } from "@/components/sections/ContactMessage";
+import { ArrivingButterfly } from "@/components/decor/ArrivingButterfly";
+import { ContactMessage } from "@/components/sections/contact/ContactMessage";
 
 export function Contact() {
   return (

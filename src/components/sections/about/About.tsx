@@ -2,7 +2,7 @@ import Image from "next/image";
 import fotoSobre from "@/assets/images/francisca-sobre.jpg";
 import { AnimatedRating } from "@/components/ui/AnimatedRating";
 import { CountUp } from "@/components/ui/CountUp";
-import { VideoPresentation } from "@/components/ui/VideoPresentation";
+import { VideoPresentation } from "@/components/sections/about/VideoPresentation";
 import { site } from "@/config/site";
 
 const FATOS = [

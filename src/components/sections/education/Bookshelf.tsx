@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Butterfly } from "@/components/ui/Butterfly";
+import { Butterfly } from "@/components/decor/Butterfly";
 import { FORMACAO } from "@/content/formacao";
 import { useReveal } from "@/hooks/useReveal";
 

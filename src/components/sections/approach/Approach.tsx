@@ -1,5 +1,5 @@
-import { ThoughtCycle } from "@/components/sections/ThoughtCycle";
-import { ThoughtReframe } from "@/components/sections/ThoughtReframe";
+import { ThoughtCycle } from "@/components/sections/approach/ThoughtCycle";
+import { ThoughtReframe } from "@/components/sections/approach/ThoughtReframe";
 import { RevealList } from "@/components/ui/RevealList";
 import { ETAPAS } from "@/content/abordagem";
 

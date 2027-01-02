@@ -1,4 +1,4 @@
-import { Bookshelf } from "@/components/sections/Bookshelf";
+import { Bookshelf } from "@/components/sections/education/Bookshelf";
 
 export function Education() {
   return (

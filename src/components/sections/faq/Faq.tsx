@@ -1,4 +1,4 @@
-import { FaqChat } from "@/components/sections/FaqChat";
+import { FaqChat } from "@/components/sections/faq/FaqChat";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PERGUNTAS } from "@/content/perguntas";
 

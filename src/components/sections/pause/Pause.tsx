@@ -1,4 +1,4 @@
-import { BreathingPause } from "@/components/sections/BreathingPause";
+import { BreathingPause } from "@/components/sections/pause/BreathingPause";
 
 /** Uma pausa para respirar, logo depois do "Quem sou". */
 export function Pause() {
